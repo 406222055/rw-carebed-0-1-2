@@ -389,6 +389,75 @@ function serveStatic(req, res, url) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+function escapeCsvField(value) {
+  const str = String(value == null ? "" : value);
+  if (str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r")) {
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+  return str;
+}
+
+function buildCsv(rows) {
+  return rows.map(row => row.map(escapeCsvField).join(",")).join("\r\n");
+}
+
+function exportCsv(store, query) {
+  const careLabels = { low: "低护理", medium: "中护理", high: "高护理" };
+  const startDate = query.get("startDate");
+  const endDate = query.get("endDate");
+  const statusParam = query.get("status");
+  const statusSet = statusParam ? new Set(statusParam.split(",")) : null;
+  const validStatuses = new Set(Object.keys(statusLabels));
+
+  let filtered = store.reservations;
+
+  if (startDate) {
+    const start = new Date(startDate).toISOString();
+    filtered = filtered.filter(r => r.createdAt >= start);
+  }
+  if (endDate) {
+    const end = new Date(endDate);
+    end.setDate(end.getDate() + 1);
+    const endIso = end.toISOString();
+    filtered = filtered.filter(r => r.createdAt < endIso);
+  }
+  if (statusSet) {
+    const normalized = new Set();
+    for (const s of statusSet) {
+      if (validStatuses.has(s)) {
+        normalized.add(s);
+      }
+    }
+    if (normalized.size > 0) {
+      filtered = filtered.filter(r => normalized.has(r.status));
+    }
+  }
+
+  const header = [
+    "申请人姓名", "联系电话", "老人姓名", "护理等级",
+    "床位编号", "当前状态", "押金金额", "最近审批操作备注"
+  ];
+
+  const rows = filtered.map(r => {
+    const bed = store.beds.find(b => b.id === r.bedId);
+    const latestHistory = r.history && r.history.length > 0
+      ? r.history.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0]
+      : null;
+    return [
+      r.applicantName,
+      r.applicantPhone,
+      r.elderName,
+      careLabels[r.careLevel] || r.careLevel,
+      bed ? bed.code : "",
+      statusLabels[r.status] || r.status,
+      r.depositAmount,
+      latestHistory ? latestHistory.note : ""
+    ];
+  });
+
+  return buildCsv([header, ...rows]);
+}
+
 async function handleApi(req, res, url) {
   try {
     const role = getRole(req);
@@ -422,6 +491,23 @@ async function handleApi(req, res, url) {
       const reservation = applyAction(store, actionMatch[1], actionMatch[2], role, body);
       writeStore(store);
       sendJson(res, 200, { reservation, overview: decorate(store) });
+      return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/export/csv") {
+      if (role !== "director") {
+        sendJson(res, 403, { error: "只有院长可以导出数据" });
+        return;
+      }
+      const store = readStore();
+      const csv = exportCsv(store, url.searchParams);
+      const filename = `预约数据导出_${new Date().toISOString().slice(0, 10)}.csv`;
+      res.writeHead(200, {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="${encodeURIComponent(filename)}"`
+      });
+      res.write("\uFEFF");
+      res.end(csv);
       return;
     }
 

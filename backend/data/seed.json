@@ -109,14 +109,14 @@
       ],
       "history": [
         {
-          "id": "his-1002-a",
-          "actorRole": "reception",
-          "actorName": "Front Desk A",
-          "action": "approve",
-          "fromStatus": "submitted",
-          "toStatus": "reception_approved",
-          "note": "资料齐全，进入护理评估",
-          "createdAt": "2026-06-17T06:00:00.000Z"
+          "id": "his-1002-c",
+          "actorRole": "finance",
+          "actorName": "Finance A",
+          "action": "confirm_deposit",
+          "fromStatus": "nurse_approved",
+          "toStatus": "deposit_confirmed",
+          "note": "押金已确认，床位转为入住",
+          "createdAt": "2026-06-18T08:25:00.000Z"
         },
         {
           "id": "his-1002-b",
@@ -129,14 +129,14 @@
           "createdAt": "2026-06-17T07:00:00.000Z"
         },
         {
-          "id": "his-1002-c",
-          "actorRole": "finance",
-          "actorName": "Finance A",
-          "action": "confirm_deposit",
-          "fromStatus": "nurse_approved",
-          "toStatus": "deposit_confirmed",
-          "note": "押金已确认，床位转为入住",
-          "createdAt": "2026-06-18T08:25:00.000Z"
+          "id": "his-1002-a",
+          "actorRole": "reception",
+          "actorName": "Front Desk A",
+          "action": "approve",
+          "fromStatus": "submitted",
+          "toStatus": "reception_approved",
+          "note": "资料齐全，进入护理评估",
+          "createdAt": "2026-06-17T06:00:00.000Z"
         }
       ],
       "version": 3,

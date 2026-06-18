@@ -16,7 +16,7 @@
       "careLevel": "medium",
       "status": "reserved",
       "reservationId": "res-1001",
-      "updatedAt": "2026-06-18T08:20:00.000Z"
+      "updatedAt": "2026-06-18T05:15:20.376Z"
     },
     {
       "id": "bed-102-a",
@@ -60,6 +60,24 @@
       "rejectReason": "",
       "attachments": [
         {
+          "id": "att-a2cb3e1b",
+          "name": "insurance-card.pdf",
+          "kind": "material",
+          "uploadedAt": "2026-06-18T05:15:20.376Z"
+        },
+        {
+          "id": "att-6d7fda93",
+          "name": "supplement-health-update.pdf",
+          "kind": "material",
+          "uploadedAt": "2026-06-18T05:15:20.359Z"
+        },
+        {
+          "id": "att-d8f598ed",
+          "name": "additional-id-proof.pdf",
+          "kind": "material",
+          "uploadedAt": "2026-06-18T05:15:20.359Z"
+        },
+        {
           "id": "att-1001-a",
           "name": "id-card.jpg",
           "kind": "identity",
@@ -74,6 +92,46 @@
       ],
       "history": [
         {
+          "id": "his-68a11071",
+          "actorRole": "family",
+          "actorName": "家属",
+          "action": "resubmit",
+          "fromStatus": "rejected",
+          "toStatus": "submitted",
+          "note": "补充材料后重新提交，并重新预占床位：101-B",
+          "createdAt": "2026-06-18T05:15:20.376Z"
+        },
+        {
+          "id": "his-711bcc78",
+          "actorRole": "reception",
+          "actorName": "接待员",
+          "action": "reject",
+          "fromStatus": "submitted",
+          "toStatus": "rejected",
+          "note": "接待初审驳回：Still need insurance document",
+          "createdAt": "2026-06-18T05:15:20.373Z"
+        },
+        {
+          "id": "his-b6e04d77",
+          "actorRole": "family",
+          "actorName": "家属",
+          "action": "resubmit",
+          "fromStatus": "rejected",
+          "toStatus": "submitted",
+          "note": "补充材料后重新提交，并重新预占床位：101-B",
+          "createdAt": "2026-06-18T05:15:20.359Z"
+        },
+        {
+          "id": "his-1802287e",
+          "actorRole": "reception",
+          "actorName": "接待员",
+          "action": "reject",
+          "fromStatus": "submitted",
+          "toStatus": "rejected",
+          "note": "接待初审驳回：Missing recent health check items",
+          "createdAt": "2026-06-18T05:15:20.355Z"
+        },
+        {
           "id": "his-1001-a",
           "actorRole": "family",
           "actorName": "Zhang Mei",
@@ -84,9 +142,9 @@
           "createdAt": "2026-06-18T08:20:00.000Z"
         }
       ],
-      "version": 1,
+      "version": 5,
       "createdAt": "2026-06-18T08:10:00.000Z",
-      "updatedAt": "2026-06-18T08:20:00.000Z"
+      "updatedAt": "2026-06-18T05:15:20.376Z"
     },
     {
       "id": "res-1002",
@@ -109,14 +167,14 @@
       ],
       "history": [
         {
-          "id": "his-1002-a",
-          "actorRole": "reception",
-          "actorName": "Front Desk A",
-          "action": "approve",
-          "fromStatus": "submitted",
-          "toStatus": "reception_approved",
-          "note": "资料齐全，进入护理评估",
-          "createdAt": "2026-06-17T06:00:00.000Z"
+          "id": "his-1002-c",
+          "actorRole": "finance",
+          "actorName": "Finance A",
+          "action": "confirm_deposit",
+          "fromStatus": "nurse_approved",
+          "toStatus": "deposit_confirmed",
+          "note": "押金已确认，床位转为入住",
+          "createdAt": "2026-06-18T08:25:00.000Z"
         },
         {
           "id": "his-1002-b",
@@ -129,14 +187,14 @@
           "createdAt": "2026-06-17T07:00:00.000Z"
         },
         {
-          "id": "his-1002-c",
-          "actorRole": "finance",
-          "actorName": "Finance A",
-          "action": "confirm_deposit",
-          "fromStatus": "nurse_approved",
-          "toStatus": "deposit_confirmed",
-          "note": "押金已确认，床位转为入住",
-          "createdAt": "2026-06-18T08:25:00.000Z"
+          "id": "his-1002-a",
+          "actorRole": "reception",
+          "actorName": "Front Desk A",
+          "action": "approve",
+          "fromStatus": "submitted",
+          "toStatus": "reception_approved",
+          "note": "资料齐全，进入护理评估",
+          "createdAt": "2026-06-17T06:00:00.000Z"
         }
       ],
       "version": 3,

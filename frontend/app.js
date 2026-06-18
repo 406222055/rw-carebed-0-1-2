@@ -11,6 +11,12 @@ const form = document.querySelector("#reservationForm");
 const refreshBtn = document.querySelector("#refreshBtn");
 const toast = document.querySelector("#toast");
 
+const exportPanel = document.querySelector("#exportPanel");
+const exportStartDate = document.querySelector("#exportStartDate");
+const exportEndDate = document.querySelector("#exportEndDate");
+const exportStatus = document.querySelector("#exportStatus");
+const exportCsvBtn = document.querySelector("#exportCsvBtn");
+
 const careLabels = {
   low: "低护理",
   medium: "中护理",
@@ -59,6 +65,7 @@ function render() {
   renderReservations();
   renderBeds();
   form.querySelector("button").disabled = state.role !== "family";
+  exportPanel.hidden = state.role !== "director";
 }
 
 function renderStats() {
@@ -221,6 +228,40 @@ function formatTime(value) {
   });
 }
 
+async function handleExportCsv() {
+  const params = new URLSearchParams();
+  const startDate = exportStartDate.value;
+  const endDate = exportEndDate.value;
+  const selectedStatuses = Array.from(exportStatus.selectedOptions).map(o => o.value);
+  if (startDate) params.set("startDate", startDate);
+  if (endDate) params.set("endDate", endDate);
+  if (selectedStatuses.length > 0) params.set("status", selectedStatuses.join(","));
+  try {
+    const response = await fetch(`/api/export/csv?${params.toString()}`, {
+      headers: { "X-Role": state.role }
+    });
+    if (!response.ok) {
+      const payload = await response.json();
+      throw new Error(payload.error || "导出失败");
+    }
+    const blob = await response.blob();
+    const disposition = response.headers.get("Content-Disposition") || "";
+    const match = disposition.match(/filename="?(.+?)"?$/);
+    const filename = match ? decodeURIComponent(match[1]) : "预约数据导出.csv";
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast("CSV 导出成功");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
 roleSelect.addEventListener("change", event => {
   state.role = event.target.value;
   render();
@@ -228,5 +269,6 @@ roleSelect.addEventListener("change", event => {
 form.addEventListener("submit", submitReservation);
 reservationList.addEventListener("click", runAction);
 refreshBtn.addEventListener("click", () => loadOverview().catch(error => showToast(error.message)));
+exportCsvBtn.addEventListener("click", handleExportCsv);
 
 loadOverview().catch(error => showToast(error.message));

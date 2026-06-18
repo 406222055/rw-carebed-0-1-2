@@ -27,6 +27,32 @@
   <main class="layout">
     <section class="stats-grid" id="statsGrid"></section>
 
+    <section class="panel export-panel" id="exportPanel" hidden>
+        <div class="panel-title">
+          <h2>数据导出</h2>
+          <span>院长专属 · CSV</span>
+        </div>
+        <div class="export-filters">
+          <label>提交起始日期
+            <input type="date" id="exportStartDate">
+          </label>
+          <label>提交截止日期
+            <input type="date" id="exportEndDate">
+          </label>
+          <label>预约状态（可多选）
+            <select id="exportStatus" multiple>
+              <option value="submitted">待接待初审</option>
+              <option value="reception_approved">待护理评估</option>
+              <option value="nurse_approved">待押金确认</option>
+              <option value="deposit_confirmed">已入住</option>
+              <option value="rejected">已驳回</option>
+              <option value="withdrawn">已撤回</option>
+            </select>
+          </label>
+          <button type="button" id="exportCsvBtn">导出 CSV</button>
+        </div>
+      </section>
+
     <section class="workspace">
       <aside class="panel new-panel">
         <div class="panel-title">
