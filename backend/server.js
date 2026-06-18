@@ -438,10 +438,13 @@ function exportCsv(store, query) {
     "床位编号", "当前状态", "押金金额", "最近审批操作备注"
   ];
 
+  const approvalRoles = new Set(["reception", "nurse", "finance"]);
   const rows = filtered.map(r => {
     const bed = store.beds.find(b => b.id === r.bedId);
-    const latestHistory = r.history && r.history.length > 0
-      ? r.history.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0]
+    const latestApproval = r.history && r.history.length > 0
+      ? r.history
+          .filter(h => approvalRoles.has(h.actorRole))
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0]
       : null;
     return [
       r.applicantName,
@@ -451,7 +454,7 @@ function exportCsv(store, query) {
       bed ? bed.code : "",
       statusLabels[r.status] || r.status,
       r.depositAmount,
-      latestHistory ? latestHistory.note : ""
+      latestApproval ? latestApproval.note : ""
     ];
   });
 
